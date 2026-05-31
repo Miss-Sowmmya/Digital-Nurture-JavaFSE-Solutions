@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Event Portal – Bootstrap 5</title>
+
+  <!-- Task 1.1 – Bootstrap 5 via CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Task 17.1 – Bootstrap Icons via CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    body {
+      background: #fdf6ee;
+      font-family: 'Trebuchet MS', sans-serif;
+      color: #2e1f0e;
+    }
+    .section-title {
+      color: #5c3317;
+      font-weight: 700;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #c4a882;
+      padding-bottom: 8px;
+    }
+    .task-block {
+      padding: 40px 0;
+      border-bottom: 1px solid #e2cdb5;
+    }
+    .navbar-custom {
+      background-color: #5c3317 !important;
+    }
+    .navbar-custom .navbar-brand,
+    .navbar-custom .nav-link {
+      color: #f5dfc0 !important;
+    }
+    .navbar-custom .nav-link:hover {
+      color: #fff !important;
+    }
+    .card-custom {
+      background: #fff8f0;
+      border: 1px solid #d9c4aa;
+    }
+    .btn-portal {
+      background: #5c3317;
+      color: #fdf6ee;
+      border: none;
+    }
+    .btn-portal:hover {
+      background: #a0522d;
+      color: #fff;
+    }
+    .bg-portal {
+      background: #5c3317 !important;
+    }
+    footer {
+      background: #2e1f0e;
+      color: #c4a882;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       Task 1 – Setting Up Bootstrap 5
+       CDN linked above. Task 1.2 would use downloaded files — 
+       shown as comment: <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+       ============================================================ -->
+
+  <!-- ============================================================
+       Task 2 – Bootstrap Structure and Files
+       bootstrap.bundle.min.js loaded at bottom (includes Popper).
+       Task 2.1: Downloaded structure has /css, /js, /icons folders.
+       ============================================================ -->
+
+  <!-- ============================================================
+       Task 10 – Navbar and Navigation (placed at top for layout)
+       ============================================================ -->
+  <nav class="navbar navbar-expand-md navbar-custom px-4">
+    <a class="navbar-brand fw-bold fs-4" href="#">
+      <i class="bi bi-calendar-event me-2"></i>Community Portal
+    </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navMenu"
+    >
+      <span class="navbar-toggler-icon" style="filter:invert(1);"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="#register">Register</a></li>
+        <li class="nav-item"><a class="nav-link" href="#feedback">Feedback</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <form class="d-flex ms-3">
+        <input class="form-control me-2" type="search" placeholder="Search events..." />
+        <button class="btn btn-portal" type="submit">Search</button>
+      </form>
+    </div>
+  </nav>
+
+
+  <div class="container py-4">
+
+    <!-- ============================================================
+         Task 3 – Responsive Grid Layout
+         3 cols stacked on mobile, 2 on tablet, 3 on desktop
+         ============================================================ -->
+    <div class="task-block" id="events">
+      <h4 class="section-title">Task 3 – Responsive Grid</h4>
+      <div class="row">
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="card card-custom h-100">
+            <div class="card-body">
+              <p class="card-title fw-bold text-uppercase" style="color:#5c3317;">Music Festival</p>
+              <p class="card-text text-muted small">July 15, 2025 &nbsp;|&nbsp; 10 seats left</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="card card-custom h-100">
+            <div class="card-body">
+              <p class="card-title fw-bold text-uppercase" style="color:#5c3317;">Tech Talk</p>
+              <p class="card-text text-muted small">Aug 20, 2025 &nbsp;|&nbsp; 5 seats left</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="card card-custom h-100">
+            <div class="card-body">
+              <p class="card-title fw-bold text-uppercase" style="color:#5c3317;">Art Workshop</p>
+              <p class="card-text text-muted small">Sep 5, 2025 &nbsp;|&nbsp; 20 seats left</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         Task 4 – Column Layouts and Grid Classes
+         Task 4.1: sidebar (col-md-3) + content (col-md-9)
+         Task 4.2: four equal columns (col-sm-3)
+         ============================================================ -->
+    <div class="task-block">
+      <h4 class="section-title">Task 4 – Column Layouts</h4>
+
+      <!-- 4.1 Sidebar + Content -->
+      <div class="row mb-4">
+        <div class="col-md-3">
+          <div class="p-3 rounded" style="background:#f5ebe0; border:1px solid #d9c4aa;">
+            <p class="fw-bold" style="color:#5c3317;">Categories</p>
+            <ul class="list-unstyled small">
+              <li>🎵 Music</li>
+              <li>💻 Tech</li>
+              <li>🎨 Art</li>
+              <li>🍕 Food</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-9">
+          <p>Welcome to the Community Portal. Browse upcoming events, register, and connect with your city.</p>
+          <p class="text-muted small">Filter by category using the sidebar, or search by name above.</p>
+        </div>
+      </div>
+
+      <!-- 4.2 Four equal columns -->
+      <div class="row text-center">
+        <div class="col-sm-3 mb-2">
+          <div class="p-3 rounded" style="background:#fff8f0; border:1px solid #d9c4aa;">Music</div>
+        </div>
+        <div class="col-sm-3 mb-2">
+          <div class="p-3 rounded" style="background:#fff8f0; border:1px solid #d9c4aa;">Tech</div>
+        </div>
+        <div class="col-sm-3 mb-2">
+          <div class="p-3 rounded" style="background:#fff8f0; border:1px solid #d9c4aa;">Art</div>
+        </div>
+        <div class="col-sm-3 mb-2">
+          <div class="p-3 rounded" style="background:#fff8f0; border:1px solid #d9c4aa;">Food</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         Task 5 – Alignment and Reordering
+         Task 5.1: justify-content-center + align-items-center
+         Task 5.2: order-md-2 / order-md-1 column reordering
+         ============================================================ -->
+    <div class="task-block">
+      <h4 class="section-title">Task 5 – Alignment and Reordering</h4>
+
+      <!-- 5.1 Centered content -->
+      <div class="row justify-content-center align-items-center mb-4" style="min-height:100px; background:#f5ebe0; border-radius:6px;">
+        <div class="col-auto text-center">
+          <p class="fw-bold mb-0" style="color:#5c3317;">Centered Event Highlight</p>
+          <p class="text-muted small mb-0">Music Festival — July 15</p>
+        </div>
+      </div>
+
+      <!-- 5.2 Reordered columns -->
+      <div class="row">
+        <div class="col-md-6 order-md-2">
+          <div class="p-3 rounded" style="background:#fff8f0; border:1px solid #d9c4aa;">
+            <p class="fw-bold mb-1" style="color:#5c3317;">Event Details</p>
+            <p class="small mb-0">Appears second on desktop, first on mobile.</p>
+          </div>
+        </div>
+        <div class="col-md-6 order-md-1">
+          <div class="p-3 rounded" style="background:#f5ebe0; border:1px solid #d9c4aa;">
+            <p class="fw-bold mb-1" style="color:#5c3317;">Event Image</p>
+            <p class="small mb-0">Appears first on desktop, second on mobile.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         Task 6 – Responsive Flexbox Utilities
+         Task 6.1: d-flex, flex-column, flex-md-row navbar-style
+         Task 6.2: justify-content-between + align-items-center in card
+         ============================================================ -->
+    <div class="task-block">
+      <h4 class="section-title">Task 6 – Flexbox Utilities</h4>
+
+      <!-- 6.1 Flex nav -->
+      <div class="d-flex flex-column flex-md-row gap-2 mb-4 p-3 rounded" style="background:#5c3317;">
+        <a href="#" class="text-decoration-none" style="color:#f5dfc0;">Home</a>
+        <a href="#" class="text-decoration-none" style="color:#f5dfc0;">Events</a>
+        <a href="#" class="text-decoration-none" style="color:#f5dfc0;">Register</a>
+        <a href="#" class="text-decoration-none" style="color:#f5dfc0;">Contact</a>
+      </div>
+
+      <!-- 6.2 Card with space-between -->
+      <div class="d-flex justify-content-between align-items-center p-3 rounded card-custom">
+        <div>
+          <p class="fw-bold mb-0" style="color:#5c3317;">Music Festival</p>
+          <p class="small text-muted mb-0">July 15, 2025</p>
+        </div>
+        <button class="btn btn-portal btn-sm">Register</button>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         Task 7 – Typography
+         ============================================================ -->
+    <div class="task-block">
+      <h4 class="section-title">Task 7 – Typography</h4>
+
+      <p class="display-5 fw-bold" style="color:#5c3317;">Community Portal</p>
+      <p class="lead">Discover events happening in your city.</p>
+      <p class="text-muted">Stay connected with your neighbourhood.</p>
+      <p class="fw-bold">Bold announcement text.</p>
+      <p class="text-uppercase">upcoming events</p>
+      <p class="text-lowercase">MUSIC FESTIVAL</p>
+      <p class="text-capitalize">register for an event today</p>
+    </div>
+
+
+    <!-- ============================================================
+         Task 8 – Forms
+         Task 8.1: Registration form with form-control, form-check
+         Task 8.2: Login form with form-floating
+         ============================================================ -->
+    <div class="task-block" id="register">
+      <h4 class="section-title">Task 8 – Forms</h4>
+
+      <!-- 8.1 Registration -->
+      <h6 class="fw-bold mb-3" style="color:#5c3317;">8.1 – Registration Form</h6>
+      <form class="mb-5">
+        <div class="input-group mb-3">
+          <span class="input-group-text"><i class="bi bi-person"></i></span>
+          <input type="text" class="form-control" placeholder="Full Name" required />
+        </div>
+        <div class="input-group mb-3">
+          <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+          <input type="email" class="form-control" placeholder="Email Address" required />
+        </div>
+        <div class="mb-3">
+          <select class="form-control">
+            <option value="">-- Select Event --</option>
+            <option>Music Festival</option>
+            <option>Tech Talk</option>
+            <option>Art Workshop</option>
+          </select>
+        </div>
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="agreeCheck" />
+          <label class="form-check-label" for="agreeCheck">I agree to the terms</label>
+        </div>
+        <button class="btn btn-portal">Register Now</button>
+      </form>
+
+      <!-- 8.2 Login with floating labels -->
+      <h6 class="fw-bold mb-3" style="color:#5c3317;">8.2 – Login Form (form-floating)</h6>
+      <form style="max-width:400px;">
+        <div class="form-floating mb-3">
+          <input type="email" class="form-control" id="loginEmail" placeholder="email" />
+          <label for="loginEmail">Email address</label>
+        </div>
+        <div class="form-floating mb-3">
+          <input type="password" class="form-control" id="loginPass" placeholder="password" />
+          <label for="loginPass">Password</label>
+        </div>
+        <button class="btn btn-portal w-100">Login</button>
+      </form>
+    </div>
+
+
+    <!-- ============================================================
+         Task 9 – Buttons
+         Task 9.1: All contextual button classes
+         Task 9.2: Button group + toggle buttons
+         ============================================================ -->
+    <div class="task-block">
+      <h4 class="section-title">Task 9 – Buttons</h4>
+
+      <!-- 9.1 Contextual buttons -->
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-success">Success</button>
+        <button class="btn btn-danger">Danger</button>
+        <button class="btn btn-warning">Warning</button>
+        <button class="btn btn-info">Info</button>
+        <button class="btn btn-light">Light</button>
+        <button class="btn btn-dark">Dark</button>
+        <button class="btn btn-outline-primary">Outline Primary</button>
+        <button class="btn btn-outline-secondary">Outline Secondary</button>
+        <button class="btn btn-portal">Register</button>
+      </div>
+
+      <!-- 9.2 Button group + toggle buttons -->
+      <div class="btn-group mb-3" role="group">
+        <button class="btn btn-outline-secondary">All</button>
+        <button class="btn btn-outline-secondary">Music</button>
+        <button class="btn btn-outline-secondary">Tech</button>
+        <button class="btn btn-outline-secondary">Art</button>
+      </div>
+      <div class="d-flex gap-2">
+        <input type="checkbox" class="btn-check" id="toggleMusic" />
+        <label class="btn btn-outline-secondary" for="toggleMusic">🎵 Music</label>
+        <input type="checkbox" class="btn-check" id="toggleTech" />
+        <label class="btn btn-outline-secondary" for="toggleTech">💻 Tech</label>
+        <input type="checkbox" class="btn-check" id="toggleArt" />
+        <label class="btn btn-outline-secondary" for="toggleArt">🎨 Art</label>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         Task 10 – Navbars and Navigation (already at top)
+         Task 10.2: nav-tabs and nav-pills
+         ============================================================ -->
+    <div class="task-block">
+      <h4 class="section-title">Task 10 – Tabbed Navigation</h4>
+
+      <!-- Nav tabs -->
+      <ul class="nav nav-tabs mb-3">
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Upcoming</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Completed</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Cancelled</a>
+        </li>
+      </ul>
+
+      <!-- Nav pills -->
+      <ul class="nav nav-pills">
+        <li class="nav-item">
+          <a class="nav-link active btn-portal" href="#">All</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Music</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Tech</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Art</a>
+        </li>
+      </ul>
+    </div>
+
+
+    <!-- ============================================================
+         Task 11 – Cards and Media Objects
+         Task 11.1: Profile card
+         Task 11.2: Media object layout
+         ============================================================ -->
+    <div class="task-block">
+      <h4 class="section-title">Task 11 – Cards and Media</h4>
+
+      <!-- 11.1 Profile card -->
+      <div class="row mb-4">
+        <div class="col-md-4">
+          <div class="card card-custom">
+            <img
+              src="https://placehold.co/400x200/c4a882/5c3317?text=Music+Festival"
+              class="card-img-top"
+              alt="Music Festival"
+            />
+            <div class="card-body">
+              <h5 class="card-title" style="color:#5c3317;">Music Festival</h5>
+              <p class="card-text text-muted small">July 15, 2025 — Open Air Grounds</p>
+              <button class="btn btn-portal btn-sm">Register</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11.2 Media object -->
+      <div class="d-flex align-items-start gap-3 p-3 rounded card-custom">
+        <img
+          src="https://placehold.co/80x80/c4a882/5c3317?text=Tech"
+          class="rounded"
+          alt="Tech Talk"
+        />
+        <div>
+          <p class="fw-bold mb-1" style="color:#5c3317;">Tech Talk 2025</p>
+          <p class="small text-muted mb-0">Aug 20 — City Innovation Hub. Covering AI, Web Dev, and Open Source.</p>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         Task 12 – Spacing Utilities
+         ============================================================ -->
+    <div class="task-block">
+      <h4 class="section-title">Task 12 – Spacing Utilities</h4>
+
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="card card-custom p-3 m-3">
+            <p class="fw-bold mb-1" style="color:#5c3317;">Basic</p>
+            <p class="small text-muted mb-0">p-3, m-3 applied</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card card-custom p-4 mt-4">
+            <p class="fw-bold mb-1" style="color:#5c3317;">Standard</p>
+            <p class="small text-muted mb-0">p-4, mt-4 applied</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card card-custom py-5 px-3">
+            <p class="fw-bold mb-1" style="color:#5c3317;">Pricing Tier</p>
+            <p class="small text-muted mb-0">py-5, px-3 applied</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         Task 13 – Colors and Backgrounds
+         Task 13.1: Contextual bg classes
+         Task 13.2: bg-gradient with bg-dark
+         ============================================================ -->
+    <div class="task-block">
+      <h4 class="section-title">Task 13 – Colors and Backgrounds</h4>
+
+      <div class="row g-2 mb-3">
+        <div class="col"><div class="p-3 bg-primary text-white rounded text-center small">bg-primary</div></div>
+        <div class="col"><div class="p-3 bg-success text-white rounded text-center small">bg-success</div></div>
+        <div class="col"><div class="p-3 bg-warning text-dark rounded text-center small">bg-warning</div></div>
+        <div class="col"><div class="p-3 bg-danger text-white rounded text-center small">bg-danger</div></div>
+        <div class="col"><div class="p-3 bg-info text-dark rounded text-center small">bg-info</div></div>
+      </div>
+
+      <!-- 13.2 bg-gradient + bg-dark -->
+      <div class="p-4 rounded bg-dark bg-gradient text-white text-center">
+        <p class="fw-bold mb-0">Portal Dashboard</p>
+        <p class="small mb-0">bg-dark + bg-gradient</p>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         Task 14 – Display and Visibility
+         Task 14.1: d-none, d-md-block, d-lg-flex
+         Task 14.2: Sidebar visible on tablet+
+         ============================================================ -->
+    <div class="task-block">
+      <h4 class="section-title">Task 14 – Display and Visibility</h4>
+
+      <p class="d-none d-md-block text-muted small">
+        This text is hidden on mobile, visible on tablet and above (d-none d-md-block).
+      </p>
+
+      <div class="d-none d-lg-flex gap-3 mb-3">
+        <div class="p-3 rounded card-custom small">Desktop-only panel 1</div>
+        <div class="p-3 rounded card-custom small">Desktop-only panel 2</div>
+      </div>
+
+      <!-- 14.2 Responsive sidebar -->
+      <div class="row">
+        <div class="col-md-3 d-none d-md-block">
+          <div class="p-3 rounded" style="background:#f5ebe0; border:1px solid #d9c4aa;">
+            <p class="fw-bold small mb-1" style="color:#5c3317;">Sidebar (tablet+)</p>
+            <p class="small text-muted mb-0">Visible on md and above.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-9">
+          <div class="p-3 rounded card-custom">
+            <p class="small mb-0">Main content — always visible.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         Task 15 – Borders, Shadows, and Rounded Corners
+         Task 15.1: border utilities on image
+         Task 15.2: shadow-lg, rounded-pill on card
+         ============================================================ -->
+    <div class="task-block">
+      <h4 class="section-title">Task 15 – Borders, Shadows, Rounded</h4>
+
+      <!-- 15.1 Image with border utilities -->
+      <div class="mb-4">
+        <img
+          src="https://placehold.co/100x100/c4a882/5c3317?text=Event"
+          class="border border-3 rounded-circle"
+          style="border-color:#a0522d !important;"
+          alt="Event"
+        />
+      </div>
+
+      <!-- 15.2 Card with shadow-lg and rounded-pill button -->
+      <div class="card card-custom shadow-lg" style="max-width:320px;">
+        <div class="card-body text-center">
+          <p class="fw-bold" style="color:#5c3317;">Food Fair</p>
+          <p class="text-muted small">Sep 5, 2025</p>
+          <button class="btn btn-portal rounded-pill px-4">Join Now</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         Task 16 – Positioning Utilities
+         Task 16.1: Fixed footer (see <footer> below)
+         Task 16.2: position-relative + position-absolute badge over image
+         ============================================================ -->
+    <div class="task-block">
+      <h4 class="section-title">Task 16 – Positioning</h4>
+
+      <!-- 16.2 Badge overlaid on image -->
+      <div class="position-relative d-inline-block">
+        <img
+          src="https://placehold.co/200x130/c4a882/5c3317?text=Workshop"
+          class="rounded"
+          alt="Workshop"
+        />
+        <span
+          class="position-absolute top-0 end-0 badge"
+          style="background:#5c3317; transform:translate(30%,-30%);"
+        >
+          NEW
+        </span>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         Task 17 – Icons with Bootstrap Icons
+         Task 17.1: Social media icons in footer (see footer)
+         Task 17.2: Icon-only buttons
+         ============================================================ -->
+    <div class="task-block" id="feedback">
+      <h4 class="section-title">Task 17 – Bootstrap Icons</h4>
+
+      <!-- 17.2 Icon-only buttons -->
+      <div class="d-flex gap-2">
+        <button class="btn btn-portal" title="Share">
+          <i class="bi bi-share"></i>
+        </button>
+        <button class="btn btn-portal" title="Bookmark">
+          <i class="bi bi-bookmark"></i>
+        </button>
+        <button class="btn btn-portal" title="Location">
+          <i class="bi bi-geo-alt"></i>
+        </button>
+        <button class="btn btn-outline-secondary" title="Calendar">
+          <i class="bi bi-calendar-check"></i>
+        </button>
+        <button class="btn btn-outline-secondary" title="Search">
+          <i class="bi bi-search"></i>
+        </button>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         Task 18 – Bootstrap JS Plugins
+         Task 18.1: Modal triggered by button
+         Task 18.2: Accordion
+         ============================================================ -->
+    <div class="task-block">
+      <h4 class="section-title">Task 18 – JS Plugins</h4>
+
+      <!-- 18.1 Modal trigger button -->
+      <button
+        class="btn btn-portal mb-4"
+        data-bs-toggle="modal"
+        data-bs-target="#registerModal"
+      >
+        <i class="bi bi-calendar-plus me-1"></i> Register for Event
+      </button>
+
+      <!-- Modal -->
+      <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header" style="background:#5c3317;">
+              <h5 class="modal-title text-white">Register for Event</h5>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="modalName" placeholder="name" />
+                <label for="modalName">Full Name</label>
+              </div>
+              <div class="form-floating mb-3">
+                <input type="email" class="form-control" id="modalEmail" placeholder="email" />
+                <label for="modalEmail">Email</label>
+              </div>
+              <select class="form-control">
+                <option>-- Select Event --</option>
+                <option>Music Festival</option>
+                <option>Tech Talk</option>
+                <option>Art Workshop</option>
+              </select>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button class="btn btn-portal">Confirm Registration</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 18.2 Accordion -->
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#faq1"
+            >
+              How do I register for an event?
+            </button>
+          </h2>
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+            <div class="accordion-body small text-muted">
+              Click the Register button on any event card or use the registration form above.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button collapsed"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#faq2"
+            >
+              Can I cancel my registration?
+            </button>
+          </h2>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body small text-muted">
+              Yes, cancellations are accepted up to 24 hours before the event.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button collapsed"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#faq3"
+            >
+              Are events free to attend?
+            </button>
+          </h2>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body small text-muted">
+              Some events are free. Check each event card for pricing details.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         Task 19 – Customization with Sass
+         (Build-time task — no runtime HTML needed)
+         ============================================================ -->
+    <div class="task-block">
+      <h4 class="section-title">Task 19 – Sass Customization</h4>
+      <p class="text-muted small">
+        Task 19.1: Set up Bootstrap with Sass via
+        <code>npm install bootstrap sass</code> and import in your
+        <code>custom.scss</code>:
+      </p>
+      <pre class="p-3 rounded small" style="background:#f5ebe0; color:#3d2008;">
+// custom.scss
+$primary: #5c3317;
+$border-radius: 0.5rem;
+
+@import "../node_modules/bootstrap/scss/bootstrap";
+      </pre>
+      <p class="text-muted small mt-2">
+        Task 19.2: Override <code>$primary</code>, <code>$border-radius</code> in
+        <code>_variables.scss</code> before the Bootstrap import, then run
+        <code>sass custom.scss custom.css</code> to recompile.
+      </p>
+    </div>
+
+  </div><!-- /container -->
+
+
+  <!-- ============================================================
+       Task 16.1 – Fixed footer (position-fixed bottom-0)
+       Task 17.1 – Social media icons in footer
+       ============================================================ -->
+  <footer class="py-4 text-center" id="contact">
+    <p class="mb-2 fw-bold" style="color:#c4a882;">Local Community Event Portal</p>
+    <!-- Social icons -->
+    <div class="d-flex justify-content-center gap-3 mb-2">
+      <a href="#" style="color:#c4a882; font-size:1.4rem;"><i class="bi bi-facebook"></i></a>
+      <a href="#" style="color:#c4a882; font-size:1.4rem;"><i class="bi bi-instagram"></i></a>
+      <a href="#" style="color:#c4a882; font-size:1.4rem;"><i class="bi bi-twitter-x"></i></a>
+      <a href="#" style="color:#c4a882; font-size:1.4rem;"><i class="bi bi-youtube"></i></a>
+    </div>
+    <p class="small mb-0" style="color:#7a6050;">© 2025 Community Portal. All rights reserved.</p>
+  </footer>
+
+  <!-- Task 2.2 – bootstrap.bundle.min.js (includes Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
