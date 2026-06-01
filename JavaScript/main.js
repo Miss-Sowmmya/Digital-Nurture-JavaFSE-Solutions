@@ -1,11 +1,6 @@
-/* ============================================================
-   main.js — Local Community Event Portal
-   ============================================================ */
+/* main.js — Local Community Event Portal */
 
-
-/* ============================================================
-   Task 1 – JavaScript Basics & Setup
-   ============================================================ */
+/* Task 1 – JavaScript Basics & Setup */
 
 console.log("Welcome to the Community Portal");
 
@@ -13,11 +8,8 @@ window.addEventListener("load", function () {
   alert("Page is fully loaded!");
 });
 
-
-/* ============================================================
-   Task 2 – Syntax, Data Types, and Operators
-   ============================================================ */
-
+/* Task 2 – Syntax, Data Types, and Operators */
+  
 const eventName = "Music Festival";
 const eventDate = "2025-07-15";
 let availableSeats = 50;
@@ -29,9 +21,7 @@ availableSeats--;
 console.log(`Seats after one registration: ${availableSeats}`);
 
 
-/* ============================================================
-   Task 3 – Conditionals, Loops, and Error Handling
-   ============================================================ */
+/* Task 3 – Conditionals, Loops, and Error Handling */
 
 const events = [
   { name: "Music Festival", date: "2025-07-15", seats: 10, category: "music" },
@@ -73,9 +63,7 @@ registerUser(events[0]);
 registerUser(events[1]); // fully booked — triggers error
 
 
-/* ============================================================
-   Task 4 – Functions, Scope, Closures, Higher-Order Functions
-   ============================================================ */
+/* Task 4 – Functions, Scope, Closures, Higher-Order Functions */
 
 function addEvent(name, date, seats, category) {
   events.push({ name, date, seats, category });
@@ -110,9 +98,7 @@ const musicEvents = filterEventsByCategory("music", function (event, cat) {
 console.log("Music events:", musicEvents.map(e => e.name));
 
 
-/* ============================================================
-   Task 5 – Objects and Prototypes
-   ============================================================ */
+/* Task 5 – Objects and Prototypes */
 
 function Event(name, date, seats, category) {
   this.name     = name;
@@ -139,9 +125,7 @@ Object.entries(sampleEvent).forEach(function ([key, value]) {
 });
 
 
-/* ============================================================
-   Task 6 – Arrays and Methods
-   ============================================================ */
+/* Task 6 – Arrays and Methods */
 
 // Add a new event
 events.push({ name: "Jazz Night", date: "2025-11-10", seats: 15, category: "music" });
@@ -155,9 +139,7 @@ const displayCards = events.map(e => `${e.category.toUpperCase()} — ${e.name}`
 console.log("Display cards:", displayCards);
 
 
-/* ============================================================
-   Task 7 – DOM Manipulation
-   ============================================================ */
+/* Task 7 – DOM Manipulation */
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -202,9 +184,7 @@ function handleCancelClick(btn) {
 }
 
 
-/* ============================================================
-   Task 8 – Event Handling
-   ============================================================ */
+/* Task 8 – Event Handling */
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -228,9 +208,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-/* ============================================================
-   Task 9 – Async JS, Promises, Async/Await
-   ============================================================ */
+/* Task 9 – Async JS, Promises, Async/Await */
 
 // Simulated mock API endpoint using JSONPlaceholder
 function fetchEventsPromise() {
@@ -268,9 +246,7 @@ async function fetchEventsAsync() {
 }
 
 
-/* ============================================================
-   Task 10 – Modern JavaScript Features
-   ============================================================ */
+/* Task 10 – Modern JavaScript Features */
 
 // Default parameters
 function createEvent(name, category = "general", seats = 20) {
@@ -287,9 +263,7 @@ const filteredClone = eventsClone.filter(e => e.seats > 0);
 console.log("Available events (from clone):", filteredClone.map(e => e.name));
 
 
-/* ============================================================
-   Task 11 – Working with Forms
-   ============================================================ */
+/* Task 11 – Working with Forms */
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -325,9 +299,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-/* ============================================================
-   Task 12 – AJAX & Fetch API
-   ============================================================ */
+/* Task 12 – AJAX & Fetch API */
 
 function submitRegistration() {
   const name  = document.getElementById("fullname")?.value || "Test User";
@@ -362,9 +334,7 @@ function submitRegistration() {
 }
 
 
-/* ============================================================
-   Task 13 – Debugging and Testing
-   ============================================================ */
+/* Task 13 – Debugging and Testing */
 
 // Intentional logging for DevTools inspection
 function debugRegistration() {
@@ -396,9 +366,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-/* ============================================================
-   Task 14 – jQuery and JS Frameworks
-   ============================================================ */
+/* Task 14 – jQuery and JS Frameworks */
 
 /* jQuery is loaded via CDN in HTML:
    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -434,9 +402,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-/* ============================================================
-   Shared Functions — used across tasks and HTML event handlers
-   ============================================================ */
+/* Shared Functions — used across tasks and HTML event handlers */
 
 // Task 5 / 6 — phone validation (Task 6 in HTML)
 function validatePhone(input) {

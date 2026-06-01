@@ -1,22 +1,14 @@
-/* ============================================================
-   styles.css — Local Community Event Portal
-   Warm & Community Feel Theme
-   ============================================================ */
+/* styles.css — Local Community Event Portal
+   Warm & Community Feel Theme */
 
-
-/* ============================================================
-   Task 1 – Why CSS? Inline vs Internal vs External
+/* Task 1 – Why CSS? Inline vs Internal vs External
    This IS the external stylesheet. Link it in HTML like:
    <link rel="stylesheet" href="styles.css">
    Inline example lives in HTML: style="color:red"
    Internal example lives in <style> inside <head>
-   All reusable styles belong here.
-   ============================================================ */
+   All reusable styles belong here. */
 
-
-/* ============================================================
-   Task 2 – CSS Syntax and Comments
-   ============================================================ */
+/* Task 2 – CSS Syntax and Comments */
 
 /* Reset styles */
 * {
@@ -33,9 +25,7 @@ body {
 }
 
 
-/* ============================================================
-   Task 3 – Selectors Playground
-   ============================================================ */
+/* Task 3 – Selectors Playground */
 
 /* Universal selector — reset already done above */
 
@@ -75,9 +65,7 @@ h3, p {
 }
 
 
-/* ============================================================
-   Task 4 – Color & Background Styling
-   ============================================================ */
+/* Task 4 – Color & Background Styling */
 
 /* Section padding and border */
 section {
@@ -125,9 +113,7 @@ body {
 }
 
 
-/* ============================================================
-   Task 5 – Typography: Fonts and Text
-   ============================================================ */
+/* Task 5 – Typography: Fonts and Text */
 
 /* Google Font imported in HTML:
    <link href="https://fonts.googleapis.com/css2?family=Merriweather&display=swap" rel="stylesheet"> */
@@ -175,10 +161,7 @@ body {
   font-size: 28px;
 }
 
-
-/* ============================================================
-   Task 6 – Link and List Styling
-   ============================================================ */
+/* Task 6 – Link and List Styling */
 
 /* Nav link states */
 nav a:link {
@@ -240,9 +223,7 @@ ul.event-list li {
 }
 
 
-/* ============================================================
-   Task 7 – Table Styling
-   ============================================================ */
+/* Task 7 – Table Styling */
 
 /* Gallery table */
 .gallery-table {
@@ -299,9 +280,7 @@ caption {
 }
 
 
-/* ============================================================
-   Task 8 – Box Model & Layout Control
-   ============================================================ */
+/* Task 8 – Box Model & Layout Control */
 
 /* Event card box model */
 .eventCard {
@@ -339,9 +318,7 @@ form textarea:focus {
 }
 
 
-/* ============================================================
-   Task 9 – Multiple Columns in Text
-   ============================================================ */
+/* Task 9 – Multiple Columns in Text */
 
 /* Community bulletin — newspaper layout */
 .bulletin-section {
@@ -362,9 +339,7 @@ form textarea:focus {
 }
 
 
-/* ============================================================
-   Task 10 – Responsive Web Design with Media Queries
-   ============================================================ */
+/* Task 10 – Responsive Web Design with Media Queries */
 
 /* Desktop default */
 nav {
@@ -455,12 +430,9 @@ nav {
   }
 }
 
-
-/* ============================================================
-   Task 11 – Debug and Test with DevTools and VS Code
+/* Task 11 – Debug and Test with DevTools and VS Code
    Open DevTools > Elements to tweak styles live.
-   Check Network tab to confirm styles.css loads (status 200).
-   ============================================================ */
+   Check Network tab to confirm styles.css loads (status 200). */
 
 /* Temporary debug helper — add class to any element */
 .debug-box {
@@ -468,10 +440,7 @@ nav {
   background: rgba(255, 0, 0, 0.05) !important;
 }
 
-
-/* ============================================================
-   Shared — forms, buttons, footer, animations
-   ============================================================ */
+/* Shared — forms, buttons, footer, animations */
 
 /* Form labels */
 form label {

@@ -1,19 +1,11 @@
--- ============================================================
 -- ANSI SQL Using MySQL — Community Event Portal
--- ============================================================
 
-
--- ============================================================
 -- Database Setup — run this first
--- ============================================================
 
 CREATE DATABASE IF NOT EXISTS event_portal;
 USE event_portal;
 
-
--- ============================================================
 -- Table Creation
--- ============================================================
 
 CREATE TABLE IF NOT EXISTS Users (
   user_id           INT PRIMARY KEY AUTO_INCREMENT,
@@ -74,10 +66,7 @@ CREATE TABLE IF NOT EXISTS Resources (
   FOREIGN KEY (event_id) REFERENCES Events(event_id)
 );
 
-
--- ============================================================
--- Sample Data
--- ============================================================
+-- Sample Data 
 
 INSERT INTO Users (full_name, email, city, registration_date) VALUES
 ('Alice Johnson', 'alice@example.com',   'New York',    '2024-12-01'),
@@ -114,11 +103,8 @@ INSERT INTO Resources (event_id, resource_type, resource_url, uploaded_at) VALUE
 (2, 'image', 'https://portal.com/resources/ai_poster.jpg',          '2025-04-20 09:00:00'),
 (3, 'link',  'https://portal.com/resources/html5_docs',             '2025-06-25 15:00:00');
 
-
--- ============================================================
 -- Exercise 1 – User Upcoming Events
 -- Show upcoming events a user is registered for, sorted by date
--- ============================================================
 
 SELECT
   u.full_name,
@@ -131,11 +117,8 @@ JOIN Events e ON r.event_id = e.event_id
 WHERE e.status = 'upcoming'
 ORDER BY e.start_date ASC;
 
-
--- ============================================================
 -- Exercise 2 – Top Rated Events
 -- Events with highest average rating (at least 10 feedbacks)
--- ============================================================
 
 SELECT
   e.title,
@@ -147,11 +130,8 @@ GROUP BY e.event_id, e.title
 HAVING COUNT(f.feedback_id) >= 10
 ORDER BY avg_rating DESC;
 
-
--- ============================================================
 -- Exercise 3 – Inactive Users
 -- Users with no registrations in the last 90 days
--- ============================================================
 
 SELECT u.user_id, u.full_name, u.email
 FROM Users u
@@ -161,11 +141,8 @@ WHERE u.user_id NOT IN (
   WHERE r.registration_date >= DATE_SUB(CURDATE(), INTERVAL 90 DAY)
 );
 
-
--- ============================================================
 -- Exercise 4 – Peak Session Hours
 -- Sessions scheduled between 10 AM and 12 PM per event
--- ============================================================
 
 SELECT
   e.title,
@@ -176,12 +153,8 @@ WHERE TIME(s.start_time) >= '10:00:00'
   AND TIME(s.start_time) <  '12:00:00'
 GROUP BY e.event_id, e.title;
 
-
--- ============================================================
 -- Exercise 5 – Most Active Cities
 -- Top 5 cities by distinct user registrations
--- ============================================================
-
 SELECT
   u.city,
   COUNT(DISTINCT r.user_id) AS unique_registrations
@@ -192,11 +165,8 @@ GROUP BY u.city
 ORDER BY unique_registrations DESC
 LIMIT 5;
 
-
--- ============================================================
 -- Exercise 6 – Event Resource Summary
 -- Count of PDFs, images, links per event
--- ============================================================
 
 SELECT
   e.title,
@@ -208,11 +178,8 @@ FROM Events e
 LEFT JOIN Resources r ON e.event_id = r.event_id
 GROUP BY e.event_id, e.title;
 
-
--- ============================================================
 -- Exercise 7 – Low Feedback Alerts
 -- Users who gave rating less than 3, with comments and event name
--- ============================================================
 
 SELECT
   u.full_name,
@@ -225,11 +192,8 @@ JOIN Users  u ON f.user_id  = u.user_id
 JOIN Events e ON f.event_id = e.event_id
 WHERE f.rating < 3;
 
-
--- ============================================================
 -- Exercise 8 – Sessions per Upcoming Event
 -- Upcoming events with their session count
--- ============================================================
 
 SELECT
   e.title,
@@ -240,11 +204,8 @@ LEFT JOIN Sessions s ON e.event_id = s.event_id
 WHERE e.status = 'upcoming'
 GROUP BY e.event_id, e.title, e.start_date;
 
-
--- ============================================================
 -- Exercise 9 – Organizer Event Summary
 -- Each organizer's event count by status
--- ============================================================
 
 SELECT
   u.full_name          AS organizer,
@@ -255,11 +216,8 @@ JOIN Users u ON e.organizer_id = u.user_id
 GROUP BY u.user_id, u.full_name, e.status
 ORDER BY u.full_name;
 
-
--- ============================================================
 -- Exercise 10 – Feedback Gap
 -- Events that had registrations but received no feedback
--- ============================================================
 
 SELECT DISTINCT
   e.event_id,
@@ -270,11 +228,8 @@ WHERE e.event_id NOT IN (
   SELECT DISTINCT event_id FROM Feedback
 );
 
-
--- ============================================================
 -- Exercise 11 – Daily New User Count
 -- Users registered each day in the last 7 days
--- ============================================================
 
 SELECT
   registration_date,
@@ -284,11 +239,8 @@ WHERE registration_date >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
 GROUP BY registration_date
 ORDER BY registration_date ASC;
 
-
--- ============================================================
 -- Exercise 12 – Event with Maximum Sessions
 -- Event(s) with the highest number of sessions
--- ============================================================
 
 SELECT
   e.title,
@@ -304,11 +256,8 @@ HAVING COUNT(s.session_id) = (
   ) AS counts
 );
 
-
--- ============================================================
 -- Exercise 13 – Average Rating per City
 -- Average feedback rating of events per city
--- ============================================================
 
 SELECT
   e.city,
@@ -318,11 +267,8 @@ JOIN Events e ON f.event_id = e.event_id
 GROUP BY e.city
 ORDER BY avg_rating DESC;
 
-
--- ============================================================
 -- Exercise 14 – Most Registered Events
 -- Top 3 events by total registrations
--- ============================================================
 
 SELECT
   e.title,
@@ -333,11 +279,8 @@ GROUP BY e.event_id, e.title
 ORDER BY total_registrations DESC
 LIMIT 3;
 
-
--- ============================================================
 -- Exercise 15 – Event Session Time Conflict
 -- Overlapping sessions within the same event
--- ============================================================
 
 SELECT
   a.event_id,
@@ -354,11 +297,8 @@ JOIN Sessions b
   AND a.start_time < b.end_time
   AND a.end_time   > b.start_time;
 
-
--- ============================================================
 -- Exercise 16 – Unregistered Active Users
 -- Users who joined in the last 30 days but haven't registered
--- ============================================================
 
 SELECT
   u.user_id,
@@ -371,11 +311,8 @@ WHERE u.registration_date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)
     SELECT DISTINCT user_id FROM Registrations
   );
 
-
--- ============================================================
 -- Exercise 17 – Multi-Session Speakers
 -- Speakers handling more than one session across all events
--- ============================================================
 
 SELECT
   speaker_name,
@@ -384,11 +321,8 @@ FROM Sessions
 GROUP BY speaker_name
 HAVING COUNT(session_id) > 1;
 
-
--- ============================================================
 -- Exercise 18 – Resource Availability Check
 -- Events with no resources uploaded
--- ============================================================
 
 SELECT
   e.event_id,
@@ -397,11 +331,8 @@ FROM Events e
 LEFT JOIN Resources r ON e.event_id = r.event_id
 WHERE r.resource_id IS NULL;
 
-
--- ============================================================
 -- Exercise 19 – Completed Events with Feedback Summary
 -- Total registrations and average rating for completed events
--- ============================================================
 
 SELECT
   e.title,
@@ -413,11 +344,8 @@ LEFT JOIN Feedback      f ON e.event_id = f.event_id
 WHERE e.status = 'completed'
 GROUP BY e.event_id, e.title;
 
-
--- ============================================================
 -- Exercise 20 – User Engagement Index
 -- Events attended and feedbacks submitted per user
--- ============================================================
 
 SELECT
   u.full_name,
@@ -429,11 +357,8 @@ LEFT JOIN Feedback      f ON u.user_id = f.user_id
 GROUP BY u.user_id, u.full_name
 ORDER BY events_attended DESC;
 
-
--- ============================================================
 -- Exercise 21 – Top Feedback Providers
 -- Top 5 users with the most feedback entries
--- ============================================================
 
 SELECT
   u.full_name,
@@ -444,11 +369,8 @@ GROUP BY u.user_id, u.full_name
 ORDER BY feedback_count DESC
 LIMIT 5;
 
-
--- ============================================================
 -- Exercise 22 – Duplicate Registrations Check
 -- Users registered more than once for the same event
--- ============================================================
 
 SELECT
   user_id,
@@ -458,11 +380,8 @@ FROM Registrations
 GROUP BY user_id, event_id
 HAVING COUNT(*) > 1;
 
-
--- ============================================================
 -- Exercise 23 – Registration Trends
 -- Month-wise registration count over the past 12 months
--- ============================================================
 
 SELECT
   DATE_FORMAT(registration_date, '%Y-%m') AS month,
@@ -472,11 +391,8 @@ WHERE registration_date >= DATE_SUB(CURDATE(), INTERVAL 12 MONTH)
 GROUP BY DATE_FORMAT(registration_date, '%Y-%m')
 ORDER BY month ASC;
 
-
--- ============================================================
 -- Exercise 24 – Average Session Duration per Event
 -- Average duration in minutes of sessions per event
--- ============================================================
 
 SELECT
   e.title,
@@ -488,11 +404,8 @@ FROM Sessions s
 JOIN Events e ON s.event_id = e.event_id
 GROUP BY e.event_id, e.title;
 
-
--- ============================================================
 -- Exercise 25 – Events Without Sessions
 -- Events that have no sessions scheduled
--- ============================================================
 
 SELECT
   e.event_id,
