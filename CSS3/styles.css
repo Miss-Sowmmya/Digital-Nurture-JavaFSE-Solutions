@@ -2,9 +2,8 @@
    Warm & Community Feel Theme */
 
 /* Task 1 – Why CSS? Inline vs Internal vs External
-   This IS the external stylesheet. Link it in HTML like:
+   This IS the external stylesheet. Linked it in HTML like:
    <link rel="stylesheet" href="styles.css">
-   Inline example lives in HTML: style="color:red"
    Internal example lives in <style> inside <head>
    All reusable styles belong here. */
 
