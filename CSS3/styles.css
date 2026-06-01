@@ -1,8 +1,15 @@
 /* styles.css — Local Community Event Portal */
 
 /* Task 1 – Why CSS? Inline vs Internal vs External
+<<<<<<< HEAD
    This IS the external stylesheet.
    Link in HTML: <link rel="stylesheet" href="../CSS3/styles.css"> */
+=======
+   This IS the external stylesheet. Linked it in HTML like:
+   <link rel="stylesheet" href="styles.css">
+   Internal example lives in <style> inside <head>
+   All reusable styles belong here. */
+>>>>>>> fd2e61a5b3816ec662835a56a1e37659effb724f
 
 /* Task 2 – CSS Syntax and Comments */
 
