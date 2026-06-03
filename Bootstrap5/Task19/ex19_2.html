@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ex 19.2 - Custom Colors & Border Radius</title>
+    <!-- Link to your compiled CSS from Sass -->
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="bg-primary text-white p-4 rounded text-center mb-4">
+            <h1>Customized Bootstrap 5</h1>
+            <p>Primary Color: <strong>Purple</strong> | Border Radius: <strong>Increased</strong></p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="card p-3 shadow-sm">
+                    <h5 class="text-primary">Card 1</h5>
+                    <p>Primary color changed to purple via Sass.</p>
+                    <button class="btn btn-primary">Primary Button</button>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card p-3 shadow-sm">
+                    <h5 class="text-primary">Card 2</h5>
+                    <p>Border radius increased from default.</p>
+                    <button class="btn btn-outline-primary">Outline Button</button>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card p-3 shadow-sm">
+                    <h5 class="text-primary">Card 3</h5>
+                    <p>All components inherit new styles.</p>
+                    <button class="btn btn-secondary">Secondary Button</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-success mt-3">
+            <strong>✅ Customized via _variables.scss:</strong><br>
+            $primary: #6f42c1; (Purple)<br>
+            $border-radius: 0.75rem; (Increased)
+        </div>
+    </div>
+</body>
+</html>

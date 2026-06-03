@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 3.1 - Responsive Columns</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .col-custom {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border: 1px solid white;
+            border-radius: 5px;
+        }
+        .row-custom {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Responsive Grid Layout</h1>
+        <p class="text-center text-muted mb-4">
+            Mobile: stacked (1 per row) | Tablet: 2 per row | Desktop: 3 per row
+        </p>
+
+        <div class="row row-custom">
+            <div class="col-12 col-md-6 col-lg-4 mb-3">
+                <div class="col-custom">
+                    <h3>Column 1</h3>
+                    <p>col-12 (mobile)<br>col-md-6 (tablet)<br>col-lg-4 (desktop)</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4 mb-3">
+                <div class="col-custom">
+                    <h3>Column 2</h3>
+                    <p>col-12 (mobile)<br>col-md-6 (tablet)<br>col-lg-4 (desktop)</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4 mb-3">
+                <div class="col-custom">
+                    <h3>Column 3</h3>
+                    <p>col-12 (mobile)<br>col-md-6 (tablet)<br>col-lg-4 (desktop)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info text-center mt-4">
+            <strong>Behavior:</strong> Stacked vertically on mobile (≤576px) → 2 columns on tablet (≥768px) → 3 columns on desktop (≥992px)
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

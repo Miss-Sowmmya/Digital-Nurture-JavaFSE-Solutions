@@ -5,7 +5,7 @@
 CREATE DATABASE IF NOT EXISTS event_portal;
 USE event_portal;
 
--- Table Creation
+-- Table Creation 
 
 CREATE TABLE IF NOT EXISTS Users (
   user_id           INT PRIMARY KEY AUTO_INCREMENT,
